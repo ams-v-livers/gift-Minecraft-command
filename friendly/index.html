@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>友好MOBコマンド</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../style.css?v=20261217v8">
+<link rel="icon" type="image/webp" href="../images/favicon.webp">
+</head>
+
+<body>
+
+<div class="top-nav">
+  <div class="brand-link">
+    <img src="../images/logo.webp" class="left-logo" alt="マイクラコマンド集">
+  </div>
+  <div class="nav-menu">
+    <a href="../" class="nav-label"><img src="../images/v8/top.png" alt="TOP"></a>
+    <a href="../special/" class="nav-label"><img src="../images/v8/special.png" alt="特殊"></a>
+    <a href="../items/" class="nav-label"><img src="../images/v8/items.png" alt="アイテム"></a>
+    <a href="../enemy/" class="nav-label"><img src="../images/v8/enemy.png" alt="敵対MOB"></a>
+    <a href="../friendly/" class="nav-label active" aria-current="page"><img src="../images/v8/friendly.png" alt="友好MOB"></a>
+  </div>
+</div>
+
+<div class="container">
+<div class="card">
+
+  <div class="page-title-wrap">
+    <span class="page-kicker">MINECRAFT COMMAND</span>
+    <h1 class="page-title">友好MOBコマンド</h1>
+  </div>
+
+  <label>召喚するMOBを選択：</label>
+  <select id="mobSelect">
+    <option value="">選択してください</option>
+
+    <!-- オーバーワールド -->
+    <option disabled>―― オーバーワールド ――</option>
+    <option value="allay">アレイ</option>
+    <option value="armadillo">アルマジロ</option>
+    <option value="cow">牛</option>
+    <option value="wolf">オオカミ</option>
+    <option value="tame_wolf">懐いているオオカミ</option>
+    <option value="chicken">ニワトリ</option>
+    <option value="horse">馬</option>
+    <option value="donkey">ロバ</option>
+    <option value="llama">ラマ</option>
+    <option value="fox">キツネ</option>
+    <option value="cat">猫</option>
+    <option value="tame_cat">懐いている猫</option>
+    <option value="sheep">羊</option>
+    <option value="pig">豚</option>
+    <option value="goat">ヤギ</option>
+    <option value="rabbit">ウサギ</option>
+    <option value="villager">村人</option>
+    <option value="panda">パンダ</option>
+    <option value="mooshroom">ムーシュルーム</option>
+    <option value="sniffer">スニッファー</option>
+    <option value="iron_golem">アイアンゴーレム</option>
+    <option value="polar_bear">シロクマ</option>
+    <option value="baby_polar_bear">シロクマの子供</option>
+    <option value="ocelot">ヤマネコ</option>
+
+    <!-- 水中 -->
+    <option disabled>―― 水中 ――</option>
+    <option value="axolotl">ウーパールーパー</option>
+    <option value="dolphin">イルカ</option>
+    <option value="turtle">カメ</option>
+    <option value="pufferfish">フグ</option>
+    <option value="salmon">サケ</option>
+    <option value="cod">タラ</option>
+    <option value="tropical_fish">熱帯魚</option>
+    <option value="squid">イカ</option>
+    <option value="glow_squid">ヒカリイカ</option>
+
+    <!-- ネザー -->
+    <option disabled>―― ネザー ――</option>
+    <option value="strider">ストライダー</option>
+
+    <!-- その他 -->
+    <option disabled>―― その他 ――</option>
+    <option value="parrot">オウム</option>
+    <option value="frog">カエル</option>
+    <option value="tadpole">オタマジャクシ</option>
+    <option value="bee">蜂</option>
+    <option value="snow_golem">スノーゴーレム</option>
+    <option value="wandering_trader">行商人</option>
+    <option value="trader_llama">行商人のラマ</option>
+
+    <!-- 中立 / 特殊 / 追加MOB -->
+    <option disabled>―― 中立 / 特殊MOB ――</option>
+    <option value="mule">ラバ</option>
+    <option value="skeleton_horse">スケルトンホース</option>
+    <option value="zombie_horse">ゾンビホース</option>
+    <option value="camel">ラクダ</option>
+    <option value="camel_husk">キャメルハスク</option>
+    <option value="bat">コウモリ</option>
+    <option value="nautilus">オウムガイ</option>
+    <option value="copper_golem">銅ゴーレム</option>
+    <option value="happy_ghast">ハッピーガスト</option>
+    <option value="sulfur_cube">サルファーキューブ</option>
+    <option value="spider">クモ</option>
+    <option value="piglin">ピグリン</option>
+    <option value="zombified_piglin">ゾンビピグリン</option>
+  </select>
+
+  <label>距離設定：</label>
+  <input type="range" id="distance" min="1" max="3" value="2"
+    oninput="distanceLabel.textContent = (this.value==1?'近め(2ブロック)':this.value==2?'普通(4ブロック)':'遠め(6ブロック)')">
+  <div class="range-value"><strong id="distanceLabel">普通(4ブロック)</strong></div>
+
+  <button class="button" onclick="generateFriendly()">コマンドを生成</button>
+
+  <pre class="command-output" id="output"></pre>
+  <button class="copy-btn" onclick="copyCommand()">コピー</button>
+
+</div>
+</div>
+
+<script>
+function generateFriendly() {
+  const mob = document.getElementById("mobSelect").value;
+  const distOption = document.getElementById("distance").value;
+  const dist = distOption == 1 ? 2 : distOption == 2 ? 4 : 6;
+  let cmd = "";
+
+  if (!mob) {
+    document.getElementById("output").textContent = "MOBを選択してください。";
+    return;
+  }
+
+  if (mob === "tame_wolf") {
+    cmd = `execute as @p at @p run summon wolf ~ ~2 ~${dist} {variant:ashen,Owner:"{playername}",CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+  } else if (mob === "tame_cat") {
+    cmd = `execute as @p at @p run summon cat ~ ~2 ~${dist} {Owner:"{playername}",CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+  } else if (mob === "iron_golem") {
+    cmd = `execute at @p run summon iron_golem ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+  } else if (mob === "baby_polar_bear") {
+    cmd = `execute at @p run summon polar_bear ~ ~2 ~${dist} {Age:-24000,CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+  } else {
+    cmd = `execute at @p run summon ${mob} ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+  }
+
+  document.getElementById("output").textContent = cmd;
+}
+
+function copyCommand(){
+  const output = document.getElementById("output");
+  const text = output ? output.textContent.trim() : "";
+  if (!text) return;
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text);
+    return;
+  }
+
+  const temp = document.createElement("textarea");
+  temp.value = text;
+  temp.style.position = "fixed";
+  temp.style.opacity = "0";
+  document.body.appendChild(temp);
+  temp.select();
+  document.execCommand("copy");
+  temp.remove();
+}
+</script>
+
+<script src="../common.js"></script>
+</body>
+</html>

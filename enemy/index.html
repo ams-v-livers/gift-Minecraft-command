@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>敵対MOBコマンド</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../style.css?v=20261217v8">
+<link rel="icon" type="image/webp" href="../images/favicon.webp">
+</head>
+
+<body>
+
+<div class="top-nav">
+  <div class="brand-link">
+    <img src="../images/logo.webp" class="left-logo" alt="マイクラコマンド集">
+  </div>
+  <div class="nav-menu">
+    <a href="../" class="nav-label"><img src="../images/v8/top.png" alt="TOP"></a>
+    <a href="../special/" class="nav-label"><img src="../images/v8/special.png" alt="特殊"></a>
+    <a href="../items/" class="nav-label"><img src="../images/v8/items.png" alt="アイテム"></a>
+    <a href="../enemy/" class="nav-label active" aria-current="page"><img src="../images/v8/enemy.png" alt="敵対MOB"></a>
+    <a href="../friendly/" class="nav-label"><img src="../images/v8/friendly.png" alt="友好MOB"></a>
+  </div>
+</div>
+
+<div class="container">
+<div class="card">
+
+  <div class="page-title-wrap">
+    <span class="page-kicker">MINECRAFT COMMAND</span>
+    <h1 class="page-title">敵対MOBコマンド</h1>
+  </div>
+
+  <label>召喚するMOBを選択：</label>
+  <select id="mobSelect">
+    <option value="">選択してください</option>
+
+<!--  オーバーワールド -->
+<option disabled>―― オーバーワールド ――</option>
+<option value="zombie">ゾンビ</option>
+<option value="frostbite">フロストバイト（26.4+）</option>
+<option value="illusioner">イリュージョナー</option>
+<option value="evoker">エヴォーカー</option>
+<option value="creeper">クリーパー</option>
+<option value="cave_spider">洞窟グモ</option>
+<option value="killer_rabbit">キラーラビット</option>
+<option value="silverfish">シルバーフィッシュ</option>
+<option value="slime_large">スライム(大)</option>
+<option value="slime_mid">スライム(中)</option>
+<option value="slime_small">スライム(小)</option>
+<option value="skeleton">スケルトン</option>
+<option value="skeleton_rider">スケルトンライダー</option>
+<option value="spider_jockey">スパイダージョッキー</option>
+<option value="stray">ストレイ</option>
+<option value="zombie_villager">村人ゾンビ</option>
+<option value="pillager">ピリジャー</option>
+<option value="vindicator">ヴィンディケーター</option>
+<option value="vex">ヴェックス</option>
+<option value="witch">ウィッチ</option>
+<option value="husk">ハスク</option>
+<option value="phantom">ファントム</option>
+<option value="breeze">ブリーズ</option>
+<option value="bogged">ボグド</option>
+<option value="parched">パーチド</option>
+<option value="ravager">ラヴェジャー</option>
+<option value="creaking">クリーキング</option>
+
+<!--  水中 -->
+<option disabled>―― 水中 ――</option>
+<option value="drowned">ドラウンド</option>
+<option value="elder_guardian">エルダーガーディアン</option>
+<option value="guardian">ガーディアン</option>
+<option value="zombie_nautilus">ゾンビオウムガイ</option>
+
+<!--  ネザー -->
+<option disabled>―― ネザー ――</option>
+<option value="blaze">ブレイズ</option>
+<option value="ghast">ガスト</option>
+<option value="hoglin">ホグリン</option>
+<option value="zoglin">ゾグリン</option>
+<option value="piglin_brute">ピグリンブルート</option>
+<option value="magma_large">マグマキューブ(大)</option>
+<option value="magma_mid">マグマキューブ(中)</option>
+<option value="magma_small">マグマキューブ(小)</option>
+<option value="wither_skeleton">ウィザースケルトン</option>
+
+<!--  エンド -->
+<option disabled>―― エンド ――</option>
+<option value="dragon">エンダードラゴン</option>
+<option value="enderman">エンダーマン</option>
+<option value="endermite">エンダーマイト</option>
+<option value="shulker">シュルカー</option>
+
+<!--  ボス / コマンド限定 -->
+<option disabled>―― ボス / 特殊 ――</option>
+<option value="warden">ウォーデン</option>
+<option value="wither">ウィザー</option>
+<option value="giant">ジャイアント（コマンド限定）</option>
+
+
+  </select>
+
+  <label>距離設定：</label>
+  <input type="range" id="distance" min="1" max="3" value="2"
+    oninput="distanceLabel.textContent = (this.value==1?'近め(2ブロック)':this.value==2?'普通(4ブロック)':'遠め(6ブロック)')">
+
+  <div class="range-value"><strong id="distanceLabel">普通(4ブロック)</strong></div>
+
+  <button class="button" onclick="generateHostile()">コマンドを生成</button>
+
+  <pre class="command-output" id="output"></pre>
+  <button class="copy-btn" onclick="copyCommand()">コピー</button>
+
+</div>
+</div>
+
+<script>
+function generateHostile() {
+  const mob = document.getElementById("mobSelect").value;
+  const distOption = document.getElementById("distance").value;
+
+  const dist = distOption == 1 ? 2 : distOption == 2 ? 4 : 6;
+
+  let cmd = "";
+
+  switch(mob){
+
+    case "slime_small":
+      cmd = `execute at @p run summon slime ~ ~2 ~${dist} {Size:1,CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "slime_mid":
+      cmd = `execute at @p run summon slime ~ ~2 ~${dist} {Size:2,CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "skeleton":
+     cmd = `execute at @p run summon skeleton ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1,HandItems:[{Count:1,id:"minecraft:bow"},{}]}`;
+     break;
+
+      
+    case "slime_large":
+      cmd = `execute at @p run summon slime ~ ~2 ~${dist} {Size:4,CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "magma_small":
+      cmd = `execute at @p run summon magma_cube ~ ~2 ~${dist} {Size:1,CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "magma_mid":
+      cmd = `execute at @p run summon magma_cube ~ ~2 ~${dist} {Size:2,CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "magma_large":
+      cmd = `execute at @p run summon magma_cube ~ ~2 ~${dist} {Size:4,CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+
+    case "wither_skeleton":
+      cmd = `execute at @p run summon wither_skeleton ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "skeleton_rider":
+      cmd = `execute at @p run summon skeleton_horse ~ ~2 ~${dist} {SkeletonTrap:1,CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+      
+    case "witch":
+      cmd = `execute at @p run summon witch ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "vindicator":
+      cmd = `execute at @p run summon vindicator ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1,HandItems:[{Count:1,id:"minecraft:iron_axe"},{}]}`;
+      break;
+
+    case "vex":
+      cmd = `execute at @p run summon vex ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1,HandItems:[{Count:1,id:"minecraft:iron_sword"},{}]}`;
+      break;
+
+    case "evoker":
+      cmd = `execute at @p run summon evoker ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "elder_guardian":
+      cmd = `execute at @p run summon elder_guardian ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "guardian":
+      cmd = `execute at @p run summon guardian ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "endermite":
+      cmd = `execute at @p run summon endermite ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "ghast":
+      cmd = `execute at @p run summon ghast ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "creeper":
+      cmd = `execute at @p run summon creeper ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "shulker":
+      cmd = `execute at @p run summon shulker ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "silverfish":
+      cmd = `execute at @p run summon silverfish ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "stray":
+      cmd = `execute at @p run summon stray ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "spider_jockey":
+      cmd = `execute at @p run summon spider ~ ~2 ~${dist} {Passengers:[{id:"skeleton"}],CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "zoglin":
+      cmd = `execute at @p run summon zoglin ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "chicken_jockey":
+      cmd = `execute at @p run summon zombie ~ ~2 ~${dist} {IsBaby:1,Passengers:[{id:"chicken"}],CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "husk":
+      cmd = `execute at @p run summon husk ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "piglin_brute":
+      cmd = `execute at @p run summon piglin_brute ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "pillager":
+      cmd = `/execute at @a run summon pillager ~ ~2 ~1 {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1,HandItems:[{Count:1,id:"minecraft:crossbow"},{}]}`;
+      break;
+
+    case "phantom":
+      cmd = `execute at @p run summon phantom ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "breeze":
+      cmd = `execute at @p run summon breeze ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "blaze":
+      cmd = `execute at @p run summon blaze ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "bogged":
+      cmd = `execute at @p run summon bogged ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "hoglin":
+      cmd = `execute at @p run summon hoglin ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "zombie_villager":
+      cmd = `execute at @p run summon zombie_villager ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "ravager":
+      cmd = `execute at @p run summon ravager ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "illusioner":
+      cmd = `execute at @p run summon illusioner ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "killer_rabbit":
+      cmd = `execute at @p run summon rabbit ~ ~2 ~${dist} {RabbitType:99,CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "cave_spider":
+      cmd = `execute at @p run summon cave_spider ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "drowned":
+      cmd = `execute at @p run summon drowned ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+
+case "dragon":
+  cmd = `execute at @p run summon ender_dragon ~ ~2 ~${dist} {DragonPhase:0,CustomName:'{"text":"{nickname}"}',CustomNameVisible:1,Attributes:[{Name:"generic.follow_range",Base:1}]}`;
+  break;
+
+
+  case "enderman":
+  cmd = `execute at @p run summon enderman ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+  break;
+
+
+
+    case "zombie":
+      cmd = `execute at @p run summon zombie ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "frostbite":
+      cmd = `execute at @p run summon frostbite ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "parched":
+      cmd = `execute at @p run summon parched ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "zombie_nautilus":
+      cmd = `execute at @p run summon zombie_nautilus ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "creaking":
+      cmd = `execute at @p run summon creaking ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "warden":
+      cmd = `execute at @p run summon warden ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "wither":
+      cmd = `execute at @p run summon wither ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    case "giant":
+      cmd = `execute at @p run summon giant ~ ~2 ~${dist} {CustomName:'{"text":"{nickname}"}',PersistenceRequired:1,CustomNameVisible:1}`;
+      break;
+
+    default:
+      cmd = "MOBを選択してください。";
+  }
+
+  document.getElementById("output").textContent = cmd;
+}
+
+function copyCommand(){
+  const output = document.getElementById("output");
+  const text = output ? output.textContent.trim() : "";
+  if (!text) return;
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text);
+    return;
+  }
+
+  const temp = document.createElement("textarea");
+  temp.value = text;
+  temp.style.position = "fixed";
+  temp.style.opacity = "0";
+  document.body.appendChild(temp);
+  temp.select();
+  document.execCommand("copy");
+  temp.remove();
+}
+</script>
+
+<script src="../common.js"></script>
+</body>
+</html>
